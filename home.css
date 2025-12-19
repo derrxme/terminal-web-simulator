@@ -1,0 +1,218 @@
+* {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: url(/terminal/mouse-pointer.svg);
+        }
+
+        .feather {
+            width: 15px;
+            height: 15px;
+            stroke-width: 2;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: black;
+            color: white;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        nav {
+            background-color: white;
+            width: 100%;
+            height: auto;
+            color: black;
+            top: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            flex-wrap: wrap;
+            position: sticky;
+            z-index: 2000;
+            
+
+        }
+
+        ul {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            align-items: center;
+            font-size: 10px;
+        }
+
+        li#li-on-ul {
+            list-style-type: none;
+            background-color: rgba(127, 255, 212, 0.301);
+            width: 50px;
+            height: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 5px;
+        }
+
+        li#li-on-ul:hover {
+            background-color: rgb(202, 201, 201);
+            font-weight: bold;
+            border: 2px black solid;
+            border-top: none;
+            border-left: none;
+            border-right: none;
+            transition: all 0.5s ease-in-out;
+        }
+
+        header {
+            background-color: rgba(127, 255, 212, 0.301);
+            margin-top: 10px;
+            width: 40%;
+            height: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 5px;
+            border: 2px white solid;
+        }
+
+        span#title-on-header {
+            text-align: center;
+        }
+
+        main {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+            border-radius: 10px;
+            text-align: justify;
+            margin: 5px;
+        }
+
+        section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding: 5px;
+        }
+
+        .home {
+            padding: 5px;
+            border-radius: 10px;
+            background-color: rgba(57, 17, 95, 0.576);
+        }
+
+        .licenses {
+            width: 100%;
+            height: 5vh;
+            background-color: rgba(255, 0, 0, 0.561);
+            border-radius: 5px;
+        }
+
+        .author {
+            border-radius: 5px;
+            background-color: white;
+            color: rgb(38, 38, 38);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: justify;
+            padding: 5px 5px;
+
+        }
+
+        .blog {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: rgba(172, 255, 47, 0.48);
+            border-radius: 5px;
+            padding: 5px;
+            width: 100%;
+            height: auto;
+            gap: 10px;
+        }
+
+        article {
+            background-color: rgba(0, 0, 0, 0.209);
+            padding: 5px 5px;
+            border-radius: 5px;
+            width: 100%;
+            height: auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .judul-article {
+            background-color: rgba(0, 0, 255, 0.226);
+            backdrop-filter: blur(10px);
+            border: 1px white solid;
+            width: 100%;
+            height: auto;
+            padding: 10px 5px;
+            border-radius: 5px;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        }
+
+        .content {
+            margin-top: 5px;
+            border: 1px white solid;
+            padding: 5px 5px;
+            font-size: 15px;
+            text-indent: 2rem;
+        }
+
+        .judul-article-a2 {
+            border: 1px white solid;
+            border-radius: 5px;
+            background-color: rgba(255, 0, 242, 0.26);
+            width: 100%;
+            height: auto;
+            padding: 10px 5px;
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+        }
+
+        .content-article-a2 {
+            border: 1px white solid;
+            margin-top: 5px;
+            padding: 5px;
+            text-indent: 2rem;
+            text-align: justify;
+        }
+
+        .img-author {
+            background-color: rgba(0, 255, 255, 0.275);
+            backdrop-filter: blur(10px);
+            width: 25%;
+            height: 25vh;
+            border: 2px grey solid;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        footer {
+            background-color: rgb(255, 255, 255);
+            width: 100%;
+            height: 7vh;
+            color: rgb(0, 0, 0);
+            text-align: center;
+            font-size: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 10px;
+            font-style: italic;
+        }
