@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            min-height: 100vh;
+            background-image: url(/author.jpeg);
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-attachment: fixed;
+        }
+
+        section {
+            background-color: rgba(0, 0, 0, 0.288);
+            backdrop-filter: blur(5px);
+            border: 2px white solid;
+            width: 80%;
+            height: 50vh;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 10px 0 10px;
+        }
+
+        .console-div {
+            width: 90%;
+            height: 35vh;
+            background-color: rgba(0, 0, 0, 0.356);
+            margin-bottom: 10px;
+            border: 1px black solid;
+            padding: 5px 5px;
+            color: white;
+        }
+
+        input {
+            width: 90%;
+            height: auto;
+            background: none !important;
+            border: none;
+            outline: none;
+            border-bottom: 2px white solid;
+            padding: 5px;
+            color: white;
+            font-size: 15px;
+        }
+
+        pre {
+            display: flex;
+            flex-direction: row;
+            color: rgb(0, 255, 145);
+        }
+
+        pre > span {
+            color: white;
+        }
+    </style>
+    
+    <title>Debugging</title>
+</head>
+<body>
+    <section class="terminal">
+
+        <div class="console-div">
+            <pre id="userdistro"><span id="console"></span></pre>
+        </div>
+
+        <input type="text" name="input" id="text">
+    </section>
+
+    <script>
+        // text display on terminal
+        let distrouser = document.getElementById('userdistro')
+
+        //input text from user
+        let inputUser = document.getElementById('text')
+        
+        //input distro and user name
+        var displayDistro = prompt('masukan nama distro: ')
+        var displayUsername = prompt('masukan nama username: ')
+        
+        //keep length, just six word
+        if (displayUsername.length > 6) {
+            displayUsername = displayUsername.substring(0, 6)       
+        }
+        
+        //change distro and username in <pre><span>
+        switch (displayDistro) {
+            case 'kali':
+            case 'ubuntu':
+            case 'arch':
+            case 'lmint':
+                            
+                console.log('ini jalan');
+                console.log(`${displayDistro}@${displayUsername}:`);
+
+                distrouser.innerHTML = `${displayDistro}@${displayUsername}: <span id="console"></span>`
+
+                inputUser.focus()
+            break;
+                            
+            default:
+                                
+                console.log('salah');
+            break;
+        }
+        
+        //dom event
+        inputUser.addEventListener('keyup', function(event){
+        
+        let consoleSpan = document.getElementById('console')
+
+            if (event.key === 'Enter') {
+            var keySwitch = inputUser.value
+
+                switch (keySwitch) {
+                    case 'sudo su':
+                    case 'help': 
+                    consoleSpan.textContent = 'Hello world!'
+
+                    console.log('seharusnya ini jalan!');
+                    inputUser.value = ''
+                    
+                break;
+                
+                default:
+                    console.log(`command not found: ${keySwitch}`);
+                    consoleSpan.textContent = `command not found: ${keySwitch}, try sudo apt install ${keySwitch}.`
+                    inputUser.value = ''
+                break;
+                }
+            }
+        });
+
+    </script>
+</body>
+</html>

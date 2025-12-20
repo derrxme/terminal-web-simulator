@@ -16,11 +16,18 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            background-color: black;
-            color: white;
+            color: whitesmoke;
             font-family: 'Courier New', Courier, monospace;
             font-weight: 700;
             font-size: 15px;
+
+            background-image: url(author.jpeg);
+            backdrop-filter: blur(2px);
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-attachment: fixed;
+            min-height: 100vh;
         }
 
         nav {
@@ -36,8 +43,7 @@
             flex-wrap: wrap;
             position: sticky;
             z-index: 2000;
-            
-
+            border-bottom: 2px black solid;
         }
 
         ul {
@@ -92,9 +98,9 @@
             justify-content: center;
             align-items: center;
             padding: 10px;
-            border-radius: 10px;
             text-align: justify;
             margin: 5px;
+            border-left: 2px black solid;
         }
 
         section {
@@ -141,6 +147,13 @@
             width: 100%;
             height: auto;
             gap: 10px;
+        }
+
+        .info {
+            border: 1px white solid;
+            padding: 5px 5px;
+            border-radius: 10px;
+            background-color: rgba(0, 0, 0, 0.451);
         }
 
         article {
@@ -201,6 +214,20 @@
             display: flex;
             justify-content: center;
             align-items: center;
+        }
+
+        .story-telling {
+            background-color: rgba(0, 0, 0, 0.321);
+            padding: 5px 5px;
+            margin-top: 5px;
+            border-radius: 5px;
+            text-indent: 2rem;
+        }
+
+        p {
+            border: 1px white solid;
+            padding: 5px 5px;
+            border-radius: 5px;
         }
 
         footer {
