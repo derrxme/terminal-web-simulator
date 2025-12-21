@@ -15,8 +15,10 @@ dist.addEventListener('keyup', function(event){
             dist.style.border = 'none'
             dist.style.borderBottom = '1px black solid'
         }
+
     } else if (event.key === 'ArrowDown') {
         user.focus()
+
     }
 });
 
@@ -60,26 +62,109 @@ pass.addEventListener('keyup', function(event){
             pass.classList.remove('error-placeholder')
             pass.style.border = 'none'
             pass.style.borderBottom = '1px black solid'
-            removeMain.innerHTML = '<main class="main-content"><div class="canvas"><div class="title"><p>Di sini title Terminal</p></div><div class="terminal"><pre id="path">distro@user:<span id="text">setting terlebih dahulu!</span></pre><input type="text" placeholder=">" id="inputtext"></div></div></main>'
+            removeMain.innerHTML = '<main class="main-content"><div class="canvas"><div class="title"><p>Kali Linux 2024.4</p></div><div class="terminal"><pre id="path">distro@user:<span id="text">setting terlebih dahulu!</span></pre><input type="text" placeholder=">" id="inputtext"></div></div></main>'
 
             let host = dist.value
             let name = user.value
             let passdisplay = pass.value
 
-            let textdisplay = document.getElementById('text')
-            let inputvalue = document.getElementById('inputtext')
+            let inputv = document.getElementById('inputtext')
             const path = document.getElementById('path') 
-
-            path.innerHTML = `<pre id="path">${host}@${name}: <span id="text">Welcome to terminal! to see your passwd you can try "pass?"</span></pre>`
-
-            switch (inputvalue) {
-                case 'passwd?':
-                    textdisplay.textContent = `this is your password: ${passdisplay}`
-                    break;
             
-                default:
-                    break;
-            }
+            path.innerHTML = `<pre id="path">${host}@${name}: <span id="text">Welcome to terminal! to see your passwd you can try "pass?"</span></pre>`
+            
+            inputv.focus()
+            
+            inputv.addEventListener('keyup', function(event){
+                if (event.key === 'Enter') {
+                    
+                    path.innerHTML = `<pre id="path">${host}@${name}: <span id="text"></span></pre>`
+                    
+                    let textdisplay = document.getElementById
+                    ('text')
+
+                    switch (inputv.value.trim()) {
+                        case 'passwd':
+                            textdisplay.textContent = `ini adalah password kamu: ${pass.value}`
+                            inputv.value = ''
+                            break
+                        case 'ls':
+                            textdisplay.textContent = 'ls adalah command line untuk melihat list current directory'
+                            inputv.value = ''
+                            break
+                        case 'cd':
+                            textdisplay.textContent = 'cd adalah perintah untuk berpindah directoy.'
+                            inputv.value = ''
+                            break
+                        case 'whoami':
+                            textdisplay.textContent = `${name}`
+                            inputv.value = ''
+                            break
+                        case 'ip':
+                            textdisplay.textContent = '192.168.0.0.1'
+                            inputv.value = ''
+                            break
+                        case'clear -h':
+                           textdisplay.textContent = 'Membersihkan layar'
+                           inputv.value = ''
+                            break
+                        case'help':
+                            textdisplay.textContent = 'bantuan.'
+                            inputv.value = ''
+                            break
+                        case'wget':
+                            textdisplay.textContent = 'wget command'
+                            inputv.value = ''
+                            break
+                        case'':
+                            break
+                        case'':
+                            break
+                        case'':
+                            break
+                        case'':
+                            break
+                        case'':
+                            break
+                        case'':
+                            break
+                        case'':
+                            break
+                        case'':
+                            break
+                        case'':
+                            break
+                        case'':
+                            break
+                        case'':
+                            break
+                        case'':
+                            break
+                        default:
+                            if (inputv.value.trim() !== '') {
+                                textdisplay.textContent = `bash: ${inputv.value}: command not found`
+                            }
+                            break
+                    }
+
+                    if (inputv.value.trim() === 'clear') {
+                        textdisplay.textContent = ''
+                        inputv.value = ''
+
+                    } else if (inputv.value.trim() === 'exit') {
+                        let say = confirm('Do you want to go?')
+                        
+                        if (say) {
+                            alert('good bay!')
+                            window.close()
+                        } else {
+                            textdisplay.textContent = `bash: ${inputv.value}: canceled.`
+                            inputv.value = ''
+                            console.log('Tidak terjadi apa-apa');
+                        }
+                    }
+                }
+            });
 
         } 
 
@@ -87,5 +172,23 @@ pass.addEventListener('keyup', function(event){
         user.focus()
         console.log('event.key = ArrowUp');
         
+    }
+});
+
+let body = document.body
+
+body.addEventListener('keyup', function(event){
+    if (event.key === 'Tab') {
+        dist.focus()
+    } else if (event.key === 'Escape ') {
+        let conf = confirm('Keluar dari halaman?')
+        if (conf) {
+            alert('Good bay, friend!')
+            window.close()
+        } else {
+            console.log('tidak terjadi apa-apa!');
+        }
+    } else if (event.key === 'Shift') {
+        location.reload()
     }
 });

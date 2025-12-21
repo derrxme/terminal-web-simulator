@@ -37,18 +37,31 @@ Terminal Web Simulator - Simulasi terminal Linux di browser
 
     <main class="main-content">
 
-        <div class="input-div">
-            <input type="text" placeholder="Distro" id="distro">
-            <input type="text" placeholder="Username" id="user">
-            <input type="password" placeholder="Password" id="pass">
+        <div class="row-section">
+            <div class="input-div">
+                <input type="text" placeholder="Distro" id="distro">
+                <input type="text" placeholder="Username" id="user">
+                <input type="password" placeholder="Password" id="pass">
+            </div>
+            <div class="right-section">
+                <span id="in-right">Support OS</span>
+
+                <li onclick="this.classList.add('button-selected')">Kali Linux</li>
+                <li onclick="this.classList.add('button-selected')">Ubuntu LTS</li>
+                <li onclick="this.classList.add('button-selected')">Windows 11</li>
+                <li onclick="this.classList.add('button-selected')">Mac OS</li>
+                
+            </div>
         </div>
 
         <div class="canvas">
-            <div class="title"><p>Di sini title Terminal</p></div>
+            <div class="title"><p></p></div>
 
-            <div class="terminal">
-                <pre id="path"><span id="text">setting terlebih dahulu!</span></pre>
-                <input type="text" placeholder=">" id="inputtext">
+            <div class="terminal"><h1 style="color: white; text-align: center;">Selamat datang di Terminal With Javascript .>_<.
+            
+                <span>Heppy learn boy</span>
+            </h1>
+            
             </div>
         </div>
     </main>
