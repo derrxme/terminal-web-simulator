@@ -3,7 +3,6 @@ let user = document.getElementById('user')
 let pass = document.getElementById("pass")
 let removeMain = document.querySelector('.main-content')
 
-
 dist.addEventListener('keyup', function(event){
     if (event.key === 'Enter') {
         if (dist.value === '') {
@@ -69,11 +68,11 @@ pass.addEventListener('keyup', function(event){
 
             let textdisplay = document.getElementById('text')
             let inputvalue = document.getElementById('inputtext')
-            const path = document.getElementById('path')
+            const path = document.getElementById('path') 
 
             path.innerHTML = `<pre id="path">${host}@${name}: <span id="text">Welcome to terminal! to see your passwd you can try "pass?"</span></pre>`
 
-            switch (textdisplay) {
+            switch (inputvalue) {
                 case 'passwd?':
                     textdisplay.textContent = `this is your password: ${passdisplay}`
                     break;
